@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Adelice - STEM Enthusiast</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-content">
+        <h1 class="logo">Adelice</h1>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about_me.html">About</a></li>
+          <li><a href="my_portfolio.html">Portfolio</a></li>
+          <li><a href="contacts.html">Contact</a></li>
+        </ul>
+        <!-- Theme Toggle Buttons -->
+        <div class="theme-controls">
+          <button class="theme-toggle" id="darkLightToggle">🌙 Dark</button>
+          <div class="color-selector">
+            <button class="color-btn" data-color="yellow" style="background-color: #FFD700;" title="Yellow"></button>
+            <button class="color-btn" data-color="blue" style="background-color: #3498db;" title="Blue"></button>
+            <button class="color-btn" data-color="pink" style="background-color: #ff69b4;" title="Pink"></button>
+            <button class="color-btn" data-color="green" style="background-color: #2ecc71;" title="Green"></button>
+            <button class="color-btn" data-color="purple" style="background-color: #9b59b6;" title="Purple"></button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HOME SECTION - Hero with Profile -->
+    <section id="home" class="hero-section">
+      <div class="hero-content">
+        <!-- YOUR PROFILE PHOTO -->
+        <img src="profile.jpg.png" alt="Adelice Profile" class="hero-image" onerror="this.src='https://via.placeholder.com/300'">
+        
+        <h1 class="hero-name">Adelice</h1>
+        <p class="hero-title">STEM Enthusiast</p>
+        <p class="hero-subtitle">Student Developer</p>
+        <p class="hero-location">📍 NLS</p>
+        <div class="hero-buttons">
+          <a href="about_me.html" class="btn-message">Learn More</a>
+          <a href="my_portfolio.html" class="btn-profile">View Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

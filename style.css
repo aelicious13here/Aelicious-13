@@ -1,0 +1,550 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ROOT - Light Theme with Yellow (Default) */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #f9f9f9;
+  --text-primary: #000000;
+  --text-secondary: #555555;
+  --text-tertiary: #999999;
+  --border-color: #e0e0e0;
+  --accent-color: #FFD700;
+  --hero-bg: #000000;
+  --hero-text: #ffffff;
+}
+
+/* YELLOW THEME */
+html[data-color="yellow"] {
+  --accent-color: #FFD700;
+}
+
+/* BLUE THEME */
+html[data-color="blue"] {
+  --accent-color: #3498db;
+}
+
+/* PINK THEME */
+html[data-color="pink"] {
+  --accent-color: #ff69b4;
+}
+
+/* GREEN THEME */
+html[data-color="green"] {
+  --accent-color: #2ecc71;
+}
+
+/* PURPLE THEME */
+html[data-color="purple"] {
+  --accent-color: #9b59b6;
+}
+
+/* Dark Theme */
+html[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #0d0d0d;
+  --bg-tertiary: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-tertiary: #999999;
+  --border-color: #333333;
+  --hero-bg: #0d0d0d;
+  --hero-text: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--bg-primary);
+  padding: 20px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+  flex: 1;
+}
+
+.nav-links a {
+  color: var(--text-tertiary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 0.95em;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--text-primary);
+  padding-bottom: 5px;
+}
+
+/* Theme Controls */
+.theme-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.theme-toggle {
+  padding: 8px 16px;
+  border: 2px solid var(--accent-color);
+  background-color: transparent;
+  color: var(--accent-color);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-color);
+  color: #000000;
+}
+
+/* Color Selector */
+.color-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.color-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.color-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.color-btn.active {
+  border-color: var(--text-primary);
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* HERO SECTION - Home Page */
+.hero-section {
+  min-height: 100vh;
+  padding-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--hero-bg);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border-color);
+  transition: background-color 0.3s ease;
+}
+
+/* Background Text - Name in Accent Color */
+.hero-section::before {
+  content: "Ineza ADELICE";
+  position: absolute;
+  font-size: 12vw;
+  font-weight: 900;
+  color: var(--accent-color);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  z-index: 1;
+  letter-spacing: 15px;
+  opacity: 0.3;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transition: color 0.3s ease;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 500px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-image {
+  width: 250px;
+  height: 250px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border: 3px solid var(--hero-text);
+}
+
+.hero-name {
+  font-size: 3em;
+  font-weight: bold;
+  color: var(--hero-text);
+  margin-bottom: 15px;
+}
+
+.hero-title {
+  font-size: 1.5em;
+  color: var(--accent-color);
+  margin-bottom: 10px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.hero-subtitle {
+  font-size: 1.1em;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+}
+
+.hero-location {
+  color: var(--text-tertiary);
+  margin-bottom: 30px;
+  font-size: 1em;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-message,
+.btn-profile {
+  padding: 12px 30px;
+  border: 2px solid var(--accent-color);
+  background-color: transparent;
+  color: var(--accent-color);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 0.95em;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-message:hover {
+  background-color: var(--accent-color);
+  color: #000000;
+}
+
+.btn-profile {
+  background-color: var(--accent-color);
+  color: #000000;
+}
+
+.btn-profile:hover {
+  opacity: 0.9;
+}
+
+/* MAIN CONTENT - Scrolling Sections */
+.main-content {
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+  padding-top: 80px;
+}
+
+.section {
+  padding: 80px 40px;
+  border-bottom: 1px solid var(--border-color);
+  transition: border-color 0.3s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section h2 {
+  font-size: 2.2em;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 20px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.section-content p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-size: 1.05em;
+  line-height: 1.8;
+  transition: color 0.3s ease;
+}
+
+/* Experience List */
+.experience-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.experience-item {
+  background-color: var(--bg-tertiary);
+  padding: 30px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.experience-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.experience-item h3 {
+  font-size: 1.15em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.experience-item p {
+  color: var(--text-tertiary);
+  font-size: 0.95em;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+/* Portfolio Grid */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.portfolio-item {
+  background-color: var(--bg-tertiary);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.portfolio-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.portfolio-item h3 {
+  font-size: 1.1em;
+  color: var(--text-primary);
+  padding: 20px 20px 10px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.portfolio-item p {
+  color: var(--text-tertiary);
+  padding: 0 20px 20px;
+  font-size: 0.95em;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+/* Contact Content */
+.contact-content {
+  background-color: var(--bg-tertiary);
+  padding: 40px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-content p {
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+  font-size: 1.05em;
+  transition: color 0.3s ease;
+}
+
+/* Contact Form */
+.contact-form {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 2px solid var(--border-color);
+}
+
+.contact-form h3 {
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  font-size: 1.3em;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-submit {
+  padding: 12px 30px;
+  border: 2px solid var(--accent-color);
+  background-color: var(--accent-color);
+  color: #000000;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 0.95em;
+}
+
+.btn-submit:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-content {
+    padding: 0 20px;
+  }
+
+  .hero-name {
+    font-size: 2.2em;
+  }
+
+  .hero-section::before {
+    font-size: 10vw;
+  }
+
+  .section {
+    padding: 60px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    font-size: 0.85em;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .theme-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-name {
+    font-size: 1.8em;
+  }
+
+  .hero-image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .hero-section::before {
+    font-size: 8vw;
+    letter-spacing: 8px;
+  }
+
+  .section h2 {
+    font-size: 1.6em;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn-message,
+  .btn-profile {
+    width: 100%;
+  }
+}
